@@ -19,6 +19,7 @@ import { DemoWebDesktopInteractions } from './src/demo/demo-web-desktop-interact
 import { DemoWebShell } from './src/demo/demo-web-shell';
 import { isDemoMode } from './src/demo/is-demo-mode';
 import { AppUpdateProvider } from './src/context/app-update-context';
+import { AutoBackupProvider } from './src/context/auto-backup-context';
 import { BmiDetailsProvider } from './src/context/bmi-details-context';
 import { BmiDisplayProvider } from './src/context/bmi-display-context';
 import { ConfirmProvider } from './src/context/confirm-context';
@@ -85,9 +86,11 @@ function UserDataProviders({ fontsLoaded }: { fontsLoaded: boolean }) {
       <BmiDisplayProvider>
         <WeightEntriesProvider key={userKey}>
           <ReconnectDataSync />
-          <BmiDetailsProvider>
-            <AppNavigation fontsLoaded={fontsLoaded} />
-          </BmiDetailsProvider>
+          <AutoBackupProvider>
+            <BmiDetailsProvider>
+              <AppNavigation fontsLoaded={fontsLoaded} />
+            </BmiDetailsProvider>
+          </AutoBackupProvider>
         </WeightEntriesProvider>
       </BmiDisplayProvider>
     </UserProfileProvider>

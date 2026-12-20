@@ -303,6 +303,31 @@ const pl = {
     exportFailed: 'Nie udało się wyeksportować pomiarów.',
     exportDataNotLoaded:
       'Nie można wyeksportować, bo dane nie zostały załadowane. Spróbuj ponownie, gdy będziesz online.',
+    autoBackup: 'Automatyczna kopia zapasowa',
+    autoBackupHint:
+      'Przechowuje na tym urządzeniu kopię JSON Twoich pomiarów, historii wzrostu i danych profilu, aktualizowaną po każdej zmianie.',
+    autoBackupAndroidFolderHint:
+      'Wybierz folder, np. Dokumenty - plik zostanie tam nawet po odinstalowaniu aplikacji.',
+    autoBackupFolder: 'Zapisano w: %{folder} › %{filename}',
+    autoBackupIosLocation: 'Zapisano w aplikacji Pliki: Na moim iPhonie › WeighWay › %{filename}',
+    autoBackupIpadLocation: 'Zapisano w aplikacji Pliki: Na moim iPadzie › WeighWay › %{filename}',
+    autoBackupIosUninstallWarning:
+      'Usunięcie aplikacji usuwa też ten plik. Skopiuj go na iCloud Drive lub do innego folderu, aby go zachować.',
+    autoBackupLastBackup: 'Ostatnia kopia: %{time}',
+    autoBackupNeverBackedUp: 'Nie utworzono jeszcze kopii.',
+    autoBackupChangeFolder: 'Zmień folder',
+    autoBackupOpen: 'Otwórz plik kopii',
+    autoBackupShare: 'Udostępnij plik kopii',
+    autoBackupShareFailed: 'Nie udało się udostępnić pliku kopii.',
+    autoBackupOpenFailed:
+      'Żadna aplikacja na tym urządzeniu nie może otworzyć pliku kopii. Spróbuj „Udostępnij plik kopii”.',
+    autoBackupSaved: 'Kopia zapisana.',
+    autoBackupFailed:
+      'Automatyczna kopia zapasowa nie powiodła się. Sprawdź ustawienia kopii w profilu.',
+    autoBackupFolderUnavailable: 'Brak dostępu do folderu kopii zapasowej. Wybierz folder ponownie.',
+    autoBackupPickFailed: 'Nie udało się otworzyć wyboru folderu.',
+    autoBackupDataNotLoaded:
+      'Nie można utworzyć kopii, bo dane nie zostały załadowane. Spróbuj ponownie, gdy będziesz online.',
     signOut: 'Wyloguj się',
     signOutConfirm: 'Wylogować się z konta?',
     signedOut: 'Wylogowano.',

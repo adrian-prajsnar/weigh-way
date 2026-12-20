@@ -4,6 +4,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Platform, Pressable, RefreshControl, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import { AppCard } from '../components/app-card';
+import { AutoBackupSection } from '../components/auto-backup-section';
+import { useSharedAutoBackup } from '../context/auto-backup-context';
 import { ContentFrame } from '../components/content-frame';
 import { ErrorCard } from '../components/error-card';
 import { AboutYouSection, AboutYouSkeleton } from '../components/about-you-section';
@@ -107,6 +109,7 @@ export function ProfileScreen({
   const { preference, setPreference } = useTheme();
   const { preference: unitPreference, setPreference: setUnitPreference } = useUnits();
   const { session, signOut, deleteAccount } = useSupabaseAuth();
+  const { flushPendingBackup } = useSharedAutoBackup();
   const {
     entries,
     error: entriesError,
@@ -189,6 +192,9 @@ export function ProfileScreen({
       }
       void (async () => {
         try {
+          // Signing out unmounts the backup provider, which would drop a change still waiting
+          // for the debounce.
+          await flushPendingBackup();
           const { offlineNotice } = await signOut();
           showInfo(
             offlineNotice ? t('profile.signOutPersistFailedOffline') : t('profile.signedOut'),
@@ -487,6 +493,7 @@ export function ProfileScreen({
                   <Text style={styles.secondaryButtonText}>{t('profile.exportJournal')}</Text>
                 )}
               </Pressable>
+              <AutoBackupSection />
             </AppCard>
 
             <AppCard title={t('profile.session')} delay={180}>
