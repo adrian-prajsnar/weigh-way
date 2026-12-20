@@ -309,6 +309,31 @@ export default {
     exportReady: 'Weigh-ins export ready.',
     exportFailed: 'Could not export weigh-ins.',
     exportDataNotLoaded: 'Could not export because your data did not load. Try again when online.',
+    autoBackup: 'Automatic backup',
+    autoBackupHint:
+      'Keeps a JSON copy of your weigh-ins, height history and profile details on this device, updated after every change.',
+    autoBackupAndroidFolderHint:
+      'You’ll choose a folder, e.g. Documents. The file stays there even if you uninstall the app.',
+    autoBackupFolder: 'Saved to: %{folder} › %{filename}',
+    autoBackupIosLocation: 'Saved in the Files app: On My iPhone › WeighWay › %{filename}',
+    autoBackupIpadLocation: 'Saved in the Files app: On My iPad › WeighWay › %{filename}',
+    autoBackupIosUninstallWarning:
+      'Deleting the app also deletes this file. Copy it to iCloud Drive or another folder to keep it.',
+    autoBackupLastBackup: 'Last backup: %{time}',
+    autoBackupNeverBackedUp: 'Not backed up yet.',
+    autoBackupChangeFolder: 'Change folder',
+    autoBackupOpen: 'Open backup file',
+    autoBackupShare: 'Share backup file',
+    autoBackupShareFailed: 'Could not share the backup file.',
+    autoBackupOpenFailed:
+      'No app on this device could open the backup file. Try "Share backup file" instead.',
+    autoBackupSaved: 'Backup saved.',
+    autoBackupFailed: 'Automatic backup failed. Check the backup settings on your profile.',
+    autoBackupFolderUnavailable:
+      'The backup folder can no longer be accessed. Choose the folder again.',
+    autoBackupPickFailed: 'Could not open the folder picker.',
+    autoBackupDataNotLoaded:
+      'Could not back up because your data did not load. Try again when online.',
     signOut: 'Sign out',
     signOutConfirm: 'Sign out of your account?',
     signedOut: 'Signed out.',

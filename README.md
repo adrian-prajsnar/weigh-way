@@ -5,7 +5,7 @@ Your weight, your progress — a minimal mobile app for iOS and Android for logg
 ## Features
 
 - Sign in / sign up (required — no access without login)
-- Profile page — email, height history (effective dates), export weigh-ins (choose JSON or CSV on device), sign out, delete account
+- Profile page — email, height history (effective dates), export weigh-ins (choose JSON or CSV on device), optional automatic on-device JSON backup, sign out, delete account
 - Log one weight per day (editing the same date overwrites the previous value); metric or imperial units in Profile; BMI uses height at that date (or `"-"` if none)
 - Dashboard averages: this week, last week, this month, and more
 - Compare periods week/month/year or custom ranges
@@ -346,6 +346,7 @@ EAS Free includes 15 Android builds per month. Two production releases a week fi
 - Each user only sees their own entries (Supabase row-level security)
 - Friends or others need their own accounts — data is never shared
 - Profile can export a JSON journal (weigh-ins, height history and profile details) or a CSV of weigh-ins in kilograms. Mobile opens one share sheet with the selected file; web downloads the selected file. Mobile exports remain in the OS-managed cache so the receiving app can read them; exports older than one day are removed when you next export. Export does not upload data automatically; the destination you choose controls where the file goes.
+- Optional **automatic backup** (Profile → Export, off by default, Android and iOS only) rewrites a per-account file named after the sign-in email (`weigh-way-export-<email>.json`) on the device, so accounts sharing a phone or folder never overwrite each other, whenever weigh-ins, height history, birth date or sex change (including changes loaded from another device), skipping unchanged data. Android asks for a folder once (Storage Access Framework) and the file survives uninstalling the app. iOS writes to the app's Documents folder, shown in the Files app under On My iPhone › WeighWay; uninstalling the app deletes it. The file only updates while the app is open.
 - Production builds can report crashes when `EXPO_PUBLIC_SENTRY_DSN` is set in EAS. The report is the app version and an error code. Weigh-ins, height, BMI, and other health data are not included. Local dev and the website demo do not send reports.
 - **Sentry source maps (native builds):** `app.config.ts` sets `disableAutoUpload` when `SENTRY_AUTH_TOKEN`, `SENTRY_ORG`, and `SENTRY_PROJECT` are not all set, so local and CI Android/iOS builds do not fail on upload. When all three are present in an EAS environment (recommended: production only), native uploads run automatically. Set `SENTRY_ALLOW_FAILURE=true` in EAS if you want builds to succeed when upload fails. Set `SENTRY_DISABLE_AUTO_UPLOAD=true` to force skip even when credentials exist.
 - Never commit `.env` to git
